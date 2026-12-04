@@ -1,3 +1,4 @@
+import Foundation
 import ReclaimInAppSdk
 
 @objc(Api) public class Api: NSObject {
