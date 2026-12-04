@@ -19,7 +19,7 @@
   "dependencies": {
     "@capacitor/core": "latest",
     "@reclaimprotocol/inapp-capacitor-sdk": "file:..",
-    "@capacitor/ios": "7.0.0",
+    "@capacitor/ios": "7.6.9",
     "@capacitor/android": "7.0.0"
   },
   "devDependencies": {
