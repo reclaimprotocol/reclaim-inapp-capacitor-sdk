@@ -1,5 +1,17 @@
 # Migration
 
+## Swift Package Manager on iOS
+
+The plugin and the Reclaim iOS SDK are now distributed only as Swift packages.
+CocoaPods trunk is read-only, so the plugin no longer ships a podspec.
+
+- If your iOS project uses CocoaPods, migrate it to Swift Package Manager with
+  `npx cap spm-migration-assistant`, then finish the steps in Capacitor's
+  [Swift Package Manager guide](https://capacitorjs.com/docs/ios/spm).
+- Remove any `pod 'ReclaimInAppSdk'` override from your `Podfile`.
+- Run `npx cap sync ios` and build your iOS project again.
+- Refer: https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/README.md#ios-setup
+
 ## 0.42.1
 
 ### Android

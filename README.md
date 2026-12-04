@@ -80,73 +80,32 @@ Some projects may require you to add the repositories to the root `build.gradle`
 
 ### iOS Setup
 
-1. Make sure to define a global platform for your project in your `Podfile` with version 14.0 or higher.
+The SDK supports iOS 14.0 and later. It's distributed only as a Swift package,
+so your iOS project must use Swift Package Manager (SPM). CocoaPods isn't
+supported: CocoaPods trunk is read-only, and this plugin no longer ships a
+podspec.
 
-```
-platform :ios, '14.0' # or platform :ios, min_ios_version_supported
-```
+- **New iOS projects:** add the iOS platform with SPM:
 
-Ignore if you already have this declaration in your `Podfile`.
+  ```sh
+  npx cap add ios --packagemanager SPM
+  ```
 
-2. Add the following to your `Podfile` to override SDK dependency:
+- **Existing CocoaPods projects:** back up your project, then run Capacitor's
+  migration assistant in your project's root directory:
 
-- This step is only required when facing issues with the resolved pod dependency. 
-- You can override the version of dependency when you wish to use a specific version of the SDK.
-- You can add a declaration in your `Podfile` to install the SDK from cocoapods, or from a specific git tag, head, commit, or branch.
+  ```sh
+  npx cap spm-migration-assistant
+  ```
 
-##### From cocoapods (recommended)
+  Then finish the migration in Xcode, as described in Capacitor's
+  [Swift Package Manager guide](https://capacitorjs.com/docs/ios/spm). Every
+  other Capacitor plugin in your app must also support SPM.
 
-```ruby
-# Cocoapods is the recommended way to install the SDK.
-pod 'ReclaimInAppSdk', '~> 0.42.1'
-```
-
-##### From a specific tag
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :tag => '0.42.1'
-```
-
-##### From git HEAD
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git'
-```
-
-##### From a specific commit
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :commit => 'eeb5a5484a5927217065e5c988fab8201cb2db2e'
-```
-
-##### From a specific branch
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :branch => 'main'
-```
-
-- After adding the dependency, your podfile may look like this:
-
-```ruby
-platform :ios, '14.0'
-
-# ... some podfile content (removed for brevity)
-
-target 'App' do
-  capacitor_pods
-  # Add your Pods here
-  # This is the line that you may need to add in your podfile.
-  pod 'ReclaimInAppSdk', '~> 0.42.1'
-end
-  # ... rest of the podfile. (removed for brevity)
-```
-
-3. Run `pod install` inside the `ios/` directory of your project.
-
-```sh
-cd ios/
-pod install
-```
+After that, `npx cap sync ios` adds this plugin and the
+[Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk) to
+your app's `CapApp-SPM` package. Xcode downloads the SDK when it resolves
+packages.
 
 #### Fixing runtime routing issue on iOS
 
@@ -340,16 +299,13 @@ dependencies {
 
 ### iOS build issues
 
-Incase you get errors which say `CocoaPods could not find compatible versions for pod "ReclaimInAppSdk"`, run the following in your project's `ios/` directory:
-
-```sh
-bundle exec pod update ReclaimInAppSdk
-# or
-pod update ReclaimInAppSdk
-```
+If Xcode fails to resolve the `reclaim-inapp-ios-sdk` package, or still uses an
+old SDK version, run `npx cap sync ios`, then choose **File > Packages > Reset
+Package Caches** in Xcode.
 
 ## Migration
 
+- Migration steps for [Swift Package Manager on iOS](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#swift-package-manager-on-ios)
 - Migration steps for [0.42.1](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#0421)
 - Migration steps for [0.7.0](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#070)
 - Migration steps for [0.6.0](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#060)
