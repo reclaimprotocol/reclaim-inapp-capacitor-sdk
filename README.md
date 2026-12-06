@@ -306,6 +306,7 @@ Package Caches** in Xcode.
 ## Migration
 
 - Migration steps for [Swift Package Manager on iOS](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#swift-package-manager-on-ios)
+- Migration steps for [0.46.1](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#0461)
 - Migration steps for [0.42.1](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#0421)
 - Migration steps for [0.7.0](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#070)
 - Migration steps for [0.6.0](https://github.com/reclaimprotocol/reclaim-inapp-capacitor-sdk/blob/main/documentation/migration.md#060)
