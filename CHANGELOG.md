@@ -1,3 +1,19 @@
+## 0.46.1
+
+* Update protocol library with post quantum cryptography support.
+* Update build.reclaimprotocol.org support.
+* Fix the first verification after app start failing with `LateInitializationError`.
+* Build the iOS frameworks with Swift Package Manager (`flutter build swift-package`) instead
+  of CocoaPods, whose trunk is now read-only. Plugins now ship inside a single dynamic
+  `FlutterPluginRegistrant.xcframework` instead of one xcframework per plugin.
+* Stop publishing the iOS SDK to CocoaPods trunk. The iOS SDK is distributed with Swift Package
+  Manager only.
+* Android: require compileSdk 37 (AGP 9.1.1 and later), and replace the `proguard-android.txt`
+  default ProGuard file, which AGP 9 rejects, with `proguard-android-optimize.txt`. See
+  [the migration guide](documentation/migration.md#0461).
+* Update the example app to Capacitor 7.6, AGP 9.3.1, Gradle 9.6, compileSdk 37, and an iOS 15
+  deployment target, so it builds with Xcode 27.
+
 ## 0.42.1
 
 * Upgrade flutter dependencies
